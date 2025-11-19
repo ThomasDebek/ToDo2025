@@ -34,6 +34,12 @@ class TodosController < ApplicationController
     # @todo ustawiony w set_todo
   end
 
+  def toggle
+    @todo = Todo.find(todo_params)
+    @todo.update(done: !@todo.done)
+    redirect_to todos_path, notice: "Zadanie zaktualizowane."
+  end
+
   # PATCH/PUT /todos/:id
   def update
     if @todo.update(todo_params)
