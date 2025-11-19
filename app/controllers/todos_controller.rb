@@ -20,11 +20,11 @@ class TodosController < ApplicationController
 
   # POST /todos
   def create
-    @todo = Todo.new(todo_params)
-
-    if @todo.save
-      redirect_to @todo, notice: "Zadanie utworzone."
+    result = Todos::Create.new.call(todo_params)
+    if result.success?
+      redirect_to todos_path, notice: "Zadanie dodane."
     else
+      @todo = result.failure
       render :new, status: :unprocessable_entity
     end
   end
