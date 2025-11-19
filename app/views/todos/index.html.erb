@@ -1,11 +1,33 @@
-<h1 class="text-2xl font-bold mb-4">Todos</h1>
+<h1 class="text-2xl font-bold mb-4">Lista zadań</h1>
 
-<%= link_to "New Todo", new_todo_path, class: "px-4 py-2 border rounded" %>
+<div class="mb-4">
+  <%= link_to "Dodaj nowe zadanie", new_todo_path, class: "px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" %>
+</div>
 
-<ul class="mt-4 space-y-2">
-  <% @todos.each do |todo| %>
-    <li class="p-3 border rounded bg-white">
-      <%= link_to todo.title, todo_path(todo), class: "font-semibold" %>
-    </li>
-  <% end %>
-</ul>
+<% if @todos.any? %>
+  <ul class="space-y-4">
+    <% @todos.each do |todo| %>
+      <li class="p-4 border rounded bg-white flex justify-between items-center shadow-sm">
+
+        <div>
+          <%= link_to todo.title, todo_path(todo), class: "font-semibold text-lg hover:underline" %>
+          <p class="text-gray-600 mt-1"><%= truncate(todo.description, length: 80) %></p>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <% if todo.done %>
+            <span class="px-2 py-1 text-sm rounded bg-green-100 text-green-800">Wykonane ✅</span>
+          <% else %>
+            <span class="px-2 py-1 text-sm rounded bg-yellow-100 text-yellow-800">Do zrobienia ⏳</span>
+          <% end %>
+
+          <%= link_to "Edytuj", edit_todo_path(todo), class: "text-sm underline" %>
+
+          <%= button_to "Usuń", todo_path(todo), method: :delete, data: { confirm: "Na pewno chcesz usunąć?" }, class: "px-3 py-1 bg-red-600 text-white rounded text-sm" %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-gray-600 mt-4">Brak zadań. Dodaj pierwsze zadanie klikając przycisk wyżej.</p>
+<% end %>
