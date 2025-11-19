@@ -65,3 +65,5 @@ end
 gem "tailwindcss-rails", "~> 4.4"
 
 gem "faker", "~> 3.5"
+
+gem "dry-monads", "~> 1.9"
