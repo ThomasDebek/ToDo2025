@@ -2,7 +2,9 @@ require "faker"
 
 puts "Seeding 20 todos..."
 
-20.times do
+Todo.destroy_all
+
+5.times do
   Todo.create!(
     title: Faker::Lorem.sentence(word_count: 3),
     description: Faker::Lorem.paragraph(sentence_count: 3),

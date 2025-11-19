@@ -1,4 +1,20 @@
-<div>
-  <h1 class="font-bold text-4xl">Todos#show</h1>
-  <p>Find me in app/views/todos/show.html.erb</p>
+<div class="max-w-2xl mx-auto p-6 bg-white rounded shadow">
+  <div class="flex justify-between items-start">
+    <h1 class="text-2xl font-bold"><%= @todo.title %></h1>
+    <div>
+      <% if @todo.done %>
+        <span class="text-sm px-2 py-1 rounded bg-green-100 text-green-800">Done</span>
+      <% else %>
+        <span class="text-sm px-2 py-1 rounded bg-yellow-100 text-yellow-800">Pending</span>
+      <% end %>
+    </div>
+  </div>
+
+  <p class="mt-4 text-gray-700"><%= simple_format(@todo.description) %></p>
+
+  <div class="mt-6 flex space-x-3">
+    <%= link_to "Back", todos_path, class: "px-3 py-2 border rounded" %>
+    <%= link_to "Edit", edit_todo_path(@todo), class: "px-3 py-2 border rounded" %>
+    <%= button_to "Delete", todo_path(@todo), method: :delete, data: { confirm: "Usunąć zadanie?" }, class: "px-3 py-2 bg-red-600 text-white rounded" %>
+  </div>
 </div>
